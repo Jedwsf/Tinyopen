@@ -37,7 +37,8 @@ class LogDialog : public QDialog
     Q_OBJECT
 public:
     // text 为要展示的后台记录文本（由 Logger::toDisplayText() 生成）
-    explicit LogDialog(const QString &text, QWidget *parent = nullptr);
+    // saveEnabled 决定底部提示文字：true=「记录保存于本地 tinylog.txt」，false=「取消记录保存」
+    explicit LogDialog(const QString &text, bool saveEnabled, QWidget *parent = nullptr);
 
 private:
     QPlainTextEdit *m_view = nullptr;   // 只读日志展示区

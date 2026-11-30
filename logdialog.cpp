@@ -20,8 +20,8 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 
-// 构造：只读文本框展示日志 + 底部「记录保存于本地 tinylog.txt」+ 关闭按钮
-LogDialog::LogDialog(const QString &text, QWidget *parent)
+// 构造：只读文本框展示日志 + 底部提示（随保存开关变化）+ 关闭按钮
+LogDialog::LogDialog(const QString &text, bool saveEnabled, QWidget *parent)
     : QDialog(parent)
 {
     setWindowTitle(QStringLiteral("后台记录"));
@@ -43,7 +43,9 @@ LogDialog::LogDialog(const QString &text, QWidget *parent)
 
     // 底部：说明 + 关闭按钮
     auto *btnRow = new QHBoxLayout;
-    auto *hint = new QLabel(QStringLiteral("记录保存于本地 tinylog.txt"), this);
+    auto *hint = new QLabel(saveEnabled
+        ? QStringLiteral("记录保存于本地 tinylog.txt")
+        : QStringLiteral("取消记录保存"), this);
     hint->setStyleSheet("color:#9a9a9a;font-size:12px;");
     btnRow->addWidget(hint);
     btnRow->addStretch();
