@@ -6,7 +6,7 @@
 //   Tinyopen 是一个 Windows 桌面小工具：把常用的「文件 / 程序 / 网页」分组收纳，
 //   之后一键批量打开。例如把「每天开工要开的几个软件」放进一个分组，点一下全开。
 //     - 绿色便携：不需要安装，配置和日志都放在 exe 旁边，整个文件夹拷走即可迁移
-//     - 版本 1.2.1（版本号统一定义在 settingsdialog.cpp 的 VERSION 宏）
+//     - 版本 1.x.x（版本号统一定义在 settingsdialog.cpp 的 VERSION 宏）
 //     - 适用平台：64 位 Windows 10 / 11
 //
 // ■ 二、技术栈与构建方式
@@ -129,7 +129,7 @@ int main(int argc, char *argv[])
 {
     // 创建 Qt 应用对象（GUI 程序必须最先创建）
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("Tinyopen"));
+    app.setApplicationName(QStringLiteral("Tinyopen"));       //这两行目前没啥用
     app.setOrganizationName(QStringLiteral("Tinyopen"));
 
     // 统一设置全局字体：微软雅黑，9 号字

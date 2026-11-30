@@ -106,6 +106,8 @@ MainWindow::MainWindow(QWidget *parent)
     // 创建三个核心模块：配置、日志、启动器
     m_config   = new ConfigStore(this);
     m_logger   = new Logger(this);
+    // 按配置决定 Logger 是否写盘（默认 false = 只记内存）
+    m_logger->setSaveEnabled(m_config->saveLog());
     m_launcher = new Launcher(m_logger, m_config, this);
 
     // 中央区域：浅灰底 + 无边框滚动条样式
@@ -333,18 +335,22 @@ void MainWindow::syncGroupsToConfig()
     m_config->setGroups(list);
 }
 
-// 打开设置弹窗（启动间隔）
+// 打开设置弹窗（启动间隔 + 是否保存后台记录）
 void MainWindow::onSettings()
 {
-    SettingsDialog dlg(m_config->delayMs(), this);
-    if (dlg.exec() == QDialog::Accepted)
+    SettingsDialog dlg(m_config->delayMs(), m_config->saveLog(), this);
+    if (dlg.exec() == QDialog::Accepted) {
         m_config->setDelayMs(dlg.delayMs());
+        m_config->setSaveLog(dlg.saveLog());
+        // 立即生效：切回保存时，内存里攒的记录会被一次性写盘
+        m_logger->setSaveEnabled(dlg.saveLog());
+    }
 }
 
 // 打开后台记录弹窗
 void MainWindow::onStatus()
 {
-    LogDialog dlg(m_logger->toDisplayText(), this);
+    LogDialog dlg(m_logger->toDisplayText(), m_logger->saveEnabled(), this);
     dlg.exec();
 }
 

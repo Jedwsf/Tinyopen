@@ -6,6 +6,7 @@
 //   QDialog
 //   └─ QVBoxLayout（边距 20/18/20/16，间距 14）
 //      ├─ QFormLayout：「启动间隔」→ QSpinBox（0～60000ms，步进 50，后缀「 毫秒」）
+//      │              「后台记录」→ QCheckBox（保存后台记录到 tinylog.txt）
 //      ├─ 说明文字（灰色小字，自动换行）
 //      ├─ 分隔线（QFrame::HLine）
 //      ├─ 「更多新功能正在开发中」
@@ -14,28 +15,30 @@
 //      └─ QHBoxLayout：[弹簧] [确定] [取消]
 //
 // 【函数一览】
-//   SettingsDialog()  搭出界面，把传入的 delayMs 填进 SpinBox
+//   SettingsDialog()  搭出界面，把传入的 delayMs / saveLog 填进控件
 //   delayMs()         返回 SpinBox 当前值，供调用方写回 ConfigStore
+//   saveLog()         返回 QCheckBox 勾选状态，供调用方写回 ConfigStore
 //
 // 【版本号】
 //   统一由本文件顶部的 VERSION 宏维护；以后改版本号只改这一处。
 // =============================================================================
 
 // 程序版本号（设置窗口底部展示）
-#define VERSION "版本 1.3.0"
+#define VERSION "版本 1.3.2"
 
 #include "settingsdialog.h"
 
 #include <QLabel>
 #include <QSpinBox>
+#include <QCheckBox>
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QFormLayout>
 #include <QFrame>
 
-// 构造：搭建「启动间隔」输入框 + 说明 + 版本号 + 确定/取消
-SettingsDialog::SettingsDialog(int delayMs, QWidget *parent)
+// 构造：搭建「启动间隔」+「保存后台记录」+ 说明 + 版本号 + 确定/取消
+SettingsDialog::SettingsDialog(int delayMs, bool saveLog, QWidget *parent)
     : QDialog(parent)
 {
     setWindowTitle(QStringLiteral("设置"));
@@ -59,6 +62,12 @@ SettingsDialog::SettingsDialog(int delayMs, QWidget *parent)
     m_delaySpin->setFixedWidth(140);
 
     form->addRow(QStringLiteral("启动间隔"), m_delaySpin);
+
+    // 是否保存后台记录（默认不勾选 = 只记内存）
+    m_saveLogCheck = new QCheckBox(QStringLiteral("保存后台记录到 tinylog.txt"), this);
+    m_saveLogCheck->setChecked(saveLog);
+    form->addRow(QStringLiteral("后台记录"), m_saveLogCheck);
+
     mainLayout->addLayout(form);
 
     // 说明文字
@@ -105,4 +114,10 @@ SettingsDialog::SettingsDialog(int delayMs, QWidget *parent)
 int SettingsDialog::delayMs() const
 {
     return m_delaySpin->value();
+}
+
+// 取用户是否勾选了「保存后台记录」
+bool SettingsDialog::saveLog() const
+{
+    return m_saveLogCheck->isChecked();
 }
