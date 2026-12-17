@@ -1,0 +1,17 @@
+# ---- 构建产物 ----
+build/
+*.o
+moc_*.cpp
+
+# ---- Qt Creator 用户配置 ----
+*.pro.user
+*.pro.user.*
+
+# ---- 已废弃的 WPF 分支 ----
+branch_WPF/
+
+# ---- 构建脚本 ----
+scripts/
+
+# ---- AI 工作目录 ----
+.workbuddy-ai/
