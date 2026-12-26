@@ -5,7 +5,7 @@
 // 【布局树】
 //   QDialog（620×440，模态）
 //   └─ QVBoxLayout（边距 16/16/16/14，间距 10）
-//      ├─ m_view（QPlainTextEdit，只读，Consolas/雅黑 等宽 12px）
+//      ├─ m_view（QPlainTextEdit，只读，12px，继承全局雅黑字体）
 //      └─ QHBoxLayout：「记录保存于本地 tinylog.txt」 ─ 弹簧 ─ [关闭]
 //
 // 【函数一览】
@@ -32,13 +32,16 @@ LogDialog::LogDialog(const QString &text, bool saveEnabled, QWidget *parent)
     mainLayout->setContentsMargins(16, 16, 16, 14);
     mainLayout->setSpacing(10);
 
-    // 只读日志文本框（等宽字体，方便阅读时间戳）
+    // 只读日志文本框（继承全局字体，不单独指定 font-family）
     m_view = new QPlainTextEdit(this);
     m_view->setReadOnly(true);
     m_view->setPlainText(text);
+    // 不写 font-family：继承全局字体（微软雅黑）。
+    // 注意：不要写逗号分隔的字体列表（如 Consolas,'Microsoft YaHei',monospace）——
+    // Qt 首次解析多字体回退列表要花约 0.5 秒，会让第一次打开本弹窗明显变慢。
     m_view->setStyleSheet(
         "QPlainTextEdit{background:#fbfbfb;border:1px solid #e2e2e2;border-radius:6px;"
-        "padding:8px;font-family:Consolas,'Microsoft YaHei',monospace;font-size:12px;}");
+        "padding:8px;font-size:12px;}");
     mainLayout->addWidget(m_view);
 
     // 底部：说明 + 关闭按钮

@@ -17,7 +17,7 @@
 //
 // 【类结构】
 //   公有 ：构造(text, parent)
-//   成员 ：m_view（QPlainTextEdit，只读，等宽字体便于看时间戳）
+//   成员 ：m_view（QPlainTextEdit，只读，继承全局字体）
 //
 // 【典型调用】
 //     LogDialog dlg(m_logger->toDisplayText(), this);
